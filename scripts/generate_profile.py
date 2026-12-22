@@ -163,7 +163,9 @@ def commit_history_rest(public, start, end):
 def commit_card(counts, start, end, source):
     width, height = 700, 205
     body = txt(20, 31, "Commit activity", 19, GOLD, 650)
-    body += txt(680, 31, f"{sum(counts.values()):,} commits", 16, WHITE, 650, "end")
+    total = sum(counts.values())
+    label = f"{total:,} " + ("commit" if total == 1 else "commits")
+    body += txt(680, 31, label, 16, WHITE, 650, "end")
     body += txt(20, 51, f"Last 365 days · {source}", 11, MUTED)
     first = start - timedelta(days=(start.weekday()+1) % 7)
     days = (end - first).days + 1
@@ -182,7 +184,7 @@ def commit_card(counts, start, end, source):
         level = 0 if n == 0 else 1 if n <= 2 else 2 if n <= 5 else 3 if n <= 9 else 4
         x, y = x0+week*step, y0+weekday*step
         body += (f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{palette[level]}">'
-                 f'<title>{d.isoformat()}: {n} commits</title></rect>')
+                 f'<title>{d.isoformat()}: {n} {"commit" if n == 1 else "commits"}</title></rect>')
     for row, label in ((1,"Mon"),(3,"Wed"),(5,"Fri")):
         body += txt(20, y0+row*step+8, label, 8, MUTED)
     body += txt(20, 186, f"{start:%d %b %Y} – {end:%d %b %Y}", 10, MUTED)
@@ -190,7 +192,7 @@ def commit_card(counts, start, end, source):
     for i, color in enumerate(palette):
         body += f'<rect x="{598+i*12}" y="177" width="9" height="9" rx="2" fill="{color}"/>'
     body += txt(680, 186, "More", 10, MUTED, 400, "end")
-    return svg(width, height, f"{sum(counts.values())} commits in the past year", body)
+    return svg(width, height, f"{label} in the past year", body)
 
 
 def main():
