@@ -4,7 +4,7 @@
 </div>
 
 <div align="center">
-    👋🏽 Hi, I am Aria Forsing Ketirani<br>👨🏻‍💻 A Senior Data Scientist & Engineer<br>🏠 Living in Copenhagen, Denmark
+    👋🏽 Hi, I am Aria Forsing Ketirani<br>👨🏻‍💻 A Lead Data & Business Analyst<br>🏠 Living in Copenhagen, Denmark<br>🔗 <a href="https://www.linkedin.com/in/aria-forsing-ketirani-8b852baa/">LinkedIn</a>
 </div>
 
 ## 💻 Tech Stack
