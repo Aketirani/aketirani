@@ -48,15 +48,18 @@
 </div>
 
 ## 🔭 Repositories
-<div align="center">
-    <a href="https://github.com/Aketirani/active-noise-cancellation"><img width="278" height="150" src="https://denvercoder1-github-readme-stats.vercel.app/api/pin/?username=aketirani&repo=active-noise-cancellation&theme=react&bg_color=1F222E&title_color=F8D866&hide_border=true&icon_color=F8D866&show_icons=true" alt="active-noise-cancellation"></a>
-    <a href="https://github.com/Aketirani/audio-mnist"><img width="278" height="150" src="https://denvercoder1-github-readme-stats.vercel.app/api/pin/?username=aketirani&repo=audio-mnist&theme=react&bg_color=1F222E&title_color=F8D866&hide_border=true&icon_color=F8D866&show_icons=true" alt="audio-mnist"></a>
-    <a href="https://github.com/Aketirani/employee-attrition"><img width="278" height="150" src="https://denvercoder1-github-readme-stats.vercel.app/api/pin/?username=aketirani&repo=employee-attrition&theme=react&bg_color=1F222E&title_color=F8D866&hide_border=true&icon_color=F8D866&show_icons=true" alt="employee-attrition"></a>
-    <a href="https://github.com/Aketirani/airflow-weather"><img width="278" height="150" src="https://denvercoder1-github-readme-stats.vercel.app/api/pin/?username=aketirani&repo=airflow-weather&theme=react&bg_color=1F222E&title_color=F8D866&hide_border=true&icon_color=F8D866&show_icons=true" alt="airflow-weather"></a>
-    <a href="https://github.com/Aketirani/dashboard-stock"><img width="278" height="150" src="https://denvercoder1-github-readme-stats.vercel.app/api/pin/?username=aketirani&repo=dashboard-stock&theme=react&bg_color=1F222E&title_color=F8D866&hide_border=true&icon_color=F8D866&show_icons=true" alt="dashboard-stock"></a>
-</div>
+
+| Repository | Description |
+| --- | --- |
+| [active-noise-cancellation](https://github.com/Aketirani/active-noise-cancellation) | Adaptive noise cancellation |
+| [audio-mnist](https://github.com/Aketirani/audio-mnist) | Gender recognition through voice analysis |
+| [employee-attrition](https://github.com/Aketirani/employee-attrition) | Employee attrition prediction |
+| [airflow-weather](https://github.com/Aketirani/airflow-weather) | Weather data pipeline |
+| [dashboard-stock](https://github.com/Aketirani/dashboard-stock) | Stock market dashboard |
 
 ## 📊 GitHub Stats
+
 <p align="center">
-    <img src="https://denvercoder1-github-readme-stats.vercel.app/api/top-langs/?username=aketirani&theme=react&bg_color=1F222E&title_color=F8D866&hide_border=true&icon_color=F8D866&include_all_commits=false&count_private=false&layout=compact&card_width=278" alt="Top Langs" />
+    <a href="https://github.com/Aketirani?tab=repositories">Repositories</a> ·
+    <a href="https://github.com/Aketirani#js-contribution-activity">Contribution activity</a>
 </p>
