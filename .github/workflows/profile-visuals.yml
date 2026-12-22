@@ -1,0 +1,41 @@
+name: Refresh profile visuals
+
+on:
+  push:
+    branches:
+      - main
+      - feature/fix-profile-readme
+    paths:
+      - scripts/generate_profile.py
+      - .github/workflows/profile-visuals.yml
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-visuals-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate SVGs from public GitHub data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/generate_profile.py
+      - name: Commit refreshed images if changed
+        run: |
+          git add assets/profile
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh profile visuals"
+          git push origin HEAD

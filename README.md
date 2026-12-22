@@ -49,14 +49,14 @@
 
 ## 🔭 Repositories
 <div align="center">
-    <a href="https://github.com/Aketirani/active-noise-cancellation"><img width="278" height="150" src="https://denvercoder1-github-readme-stats.vercel.app/api/pin/?username=aketirani&repo=active-noise-cancellation&theme=react&bg_color=1F222E&title_color=F8D866&hide_border=true&icon_color=F8D866&show_icons=true" alt="active-noise-cancellation"></a>
-    <a href="https://github.com/Aketirani/audio-mnist"><img width="278" height="150" src="https://denvercoder1-github-readme-stats.vercel.app/api/pin/?username=aketirani&repo=audio-mnist&theme=react&bg_color=1F222E&title_color=F8D866&hide_border=true&icon_color=F8D866&show_icons=true" alt="audio-mnist"></a>
-    <a href="https://github.com/Aketirani/employee-attrition"><img width="278" height="150" src="https://denvercoder1-github-readme-stats.vercel.app/api/pin/?username=aketirani&repo=employee-attrition&theme=react&bg_color=1F222E&title_color=F8D866&hide_border=true&icon_color=F8D866&show_icons=true" alt="employee-attrition"></a>
-    <a href="https://github.com/Aketirani/airflow-weather"><img width="278" height="150" src="https://denvercoder1-github-readme-stats.vercel.app/api/pin/?username=aketirani&repo=airflow-weather&theme=react&bg_color=1F222E&title_color=F8D866&hide_border=true&icon_color=F8D866&show_icons=true" alt="airflow-weather"></a>
-    <a href="https://github.com/Aketirani/dashboard-stock"><img width="278" height="150" src="https://denvercoder1-github-readme-stats.vercel.app/api/pin/?username=aketirani&repo=dashboard-stock&theme=react&bg_color=1F222E&title_color=F8D866&hide_border=true&icon_color=F8D866&show_icons=true" alt="dashboard-stock"></a>
+    <a href="https://github.com/Aketirani/active-noise-cancellation"><img width="350" src="assets/profile/active-noise-cancellation.svg" alt="active-noise-cancellation" /></a>
+    <a href="https://github.com/Aketirani/audio-mnist"><img width="350" src="assets/profile/audio-mnist.svg" alt="audio-mnist" /></a>
+    <a href="https://github.com/Aketirani/employee-attrition"><img width="350" src="assets/profile/employee-attrition.svg" alt="employee-attrition" /></a>
+    <a href="https://github.com/Aketirani/airflow-weather"><img width="350" src="assets/profile/airflow-weather.svg" alt="airflow-weather" /></a>
+    <a href="https://github.com/Aketirani/dashboard-stock"><img width="350" src="assets/profile/dashboard-stock.svg" alt="dashboard-stock" /></a>
 </div>
 
 ## 📊 GitHub Stats
 <p align="center">
-    <img src="https://denvercoder1-github-readme-stats.vercel.app/api/top-langs/?username=aketirani&theme=react&bg_color=1F222E&title_color=F8D866&hide_border=true&icon_color=F8D866&include_all_commits=false&count_private=false&layout=compact&card_width=278" alt="Top Langs" />
+    <a href="https://github.com/Aketirani#js-contribution-activity"><img width="700" src="assets/profile/github-stats.svg" alt="Public commit activity over the past year" /></a>
 </p>
