@@ -32,7 +32,7 @@
     <a href="https://github.com/Aketirani/employee-attrition"><img width="350" src="assets/profile/employee-attrition.svg" alt="employee-attrition" /></a>
     <a href="https://github.com/Aketirani/airflow-weather"><img width="350" src="assets/profile/airflow-weather.svg" alt="airflow-weather" /></a>
     <a href="https://github.com/Aketirani/dashboard-stock"><img width="350" src="assets/profile/dashboard-stock.svg" alt="dashboard-stock" /></a>
-    <a href="https://github.com/Aketirani/aketirani"><img width="350" src="assets/profile/aketirani.svg" alt="aketirani — GitHub profile and automated visuals" /></a>
+    <a href="https://github.com/Aketirani/aketirani"><img width="350" src="https://raw.githubusercontent.com/Aketirani/aketirani/refs/heads/feature/code-cleanup/assets/profile/aketirani.svg" alt="aketirani" /></a>
 </div>
 
 <h2 align="center">📊 GitHub Stats</h2>
