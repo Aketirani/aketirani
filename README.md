@@ -4,7 +4,7 @@
 </div>
 
 <div align="center">
-    👋🏽 Hi, I am Aria Forsing Ketirani<br>🤖 Half human, half machine learning.<br>🏠 Living in Copenhagen, Denmark<br>🔗 <a href="https://www.linkedin.com/in/aria-forsing-ketirani-8b852baa/">LinkedIn</a>
+    👋🏽 Hi, I am Aria Forsing Ketirani<br>🤖 Half human, half machine learning<br>🏠 Living in Copenhagen, Denmark<br>🔗 <a href="https://www.linkedin.com/in/aria-forsing-ketirani-8b852baa/">LinkedIn</a>
 </div>
 
 ## 💻 Tech Stack
