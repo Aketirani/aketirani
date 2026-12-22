@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - feature/fix-profile-readme
+      - 'feature/**'
     paths:
       - scripts/generate_profile.py
       - .github/workflows/profile-visuals.yml

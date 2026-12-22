@@ -22,7 +22,7 @@ COLORS = {"Python": "#3572A5", "MATLAB": "#e16737", "Jupyter Notebook": "#DA5B0B
           "JavaScript": "#f1e05a", "HTML": "#e34c26", "CSS": "#563d7c",
           "Shell": "#89e051", "Dockerfile": "#384d54"}
 PALETTE = ["#9b8cff", "#55b8a8", "#f0a760", "#76c2ff", "#d18ad9"]
-BG, BORDER, GOLD, WHITE, MUTED = "#1F222E", "#394052", "#F8D866", "#f3f5fa", "#b9c1d1"
+BG, BORDER, GOLD, WHITE, MUTED = "#161b22", "#30363d", "#e3b341", "#e6edf3", "#a7b0be"
 
 def get(path, payload=None):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "Aketirani-profile",
@@ -61,7 +61,7 @@ def percentage(value, total):
     return "<0.1%" if 0 < percent < 0.1 else f"{percent:.1f}%"
 
 
-def repo_card(name, description, stars, languages):
+def repo_card(name, description, stars, languages, height):
     icon = (f'<g transform="translate(20 20)" fill="none" stroke="{GOLD}" stroke-width="1.7" '
             'stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h13v16H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M1 14h15 M5 2v12 M6 18v3l3-2 3 2v-3"/></g>')
     body = icon + txt(48, 34, name, 15, GOLD, 650)
@@ -84,7 +84,7 @@ def repo_card(name, description, stars, languages):
         body += txt(x+13, y, f"{display} {percentage(value,total)}", 10.5, MUTED)
     if not top:
         body += txt(20, 113, "No language data available", 12, MUTED)
-    return svg(350, 164, f"{name}, {stars} stars, language breakdown by code bytes", body)
+    return svg(350, height, f"{name}, {stars} stars, language breakdown by code bytes", body)
 
 
 COMMIT_QUERY = """
@@ -170,7 +170,7 @@ def commit_card(counts, start, end, source):
     first = start - timedelta(days=(start.weekday()+1) % 7)
     days = (end - first).days + 1
     cell, step, x0, y0 = 9, 12, 42, 79
-    palette = ["#343b4b", "#165638", "#23864c", "#39b867", "#73df89"]
+    palette = ["#2d333b", "#0e4429", "#006d32", "#26a641", "#39d353"]
     last_month = None
     for offset in range(days):
         d = first + timedelta(days=offset)
@@ -201,10 +201,13 @@ def main():
     if missing:
         raise RuntimeError("Featured repositories missing or no longer public: " + ", ".join(sorted(missing)))
     cards = {}
+    language_sets = {name: get(f"/repos/{OWNER}/{name}/languages") for name in PROJECTS}
+    max_items = max(min(len(data), 6) for data in language_sets.values())
+    height = 130 + max(0, ((max_items - 1) // 2) * 18)
     for name, (description, _, _) in PROJECTS.items():
         repo = public[name]
         cards[f"{name}.svg"] = repo_card(name, description, repo["stargazers_count"],
-                                        get(f"/repos/{OWNER}/{name}/languages"))
+                                        language_sets[name], height)
     end = datetime.now(timezone.utc).date()
     start = end - timedelta(days=364)
     try:
