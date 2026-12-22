@@ -48,18 +48,15 @@
 </div>
 
 ## 🔭 Repositories
-
-| Repository | Description |
-| --- | --- |
-| [active-noise-cancellation](https://github.com/Aketirani/active-noise-cancellation) | Adaptive noise cancellation |
-| [audio-mnist](https://github.com/Aketirani/audio-mnist) | Gender recognition through voice analysis |
-| [employee-attrition](https://github.com/Aketirani/employee-attrition) | Employee attrition prediction |
-| [airflow-weather](https://github.com/Aketirani/airflow-weather) | Weather data pipeline |
-| [dashboard-stock](https://github.com/Aketirani/dashboard-stock) | Stock market dashboard |
+<div align="center">
+    <a href="https://github.com/Aketirani/active-noise-cancellation"><img width="350" src="assets/profile/active-noise-cancellation.svg" alt="active-noise-cancellation" /></a>
+    <a href="https://github.com/Aketirani/audio-mnist"><img width="350" src="assets/profile/audio-mnist.svg" alt="audio-mnist" /></a>
+    <a href="https://github.com/Aketirani/employee-attrition"><img width="350" src="assets/profile/employee-attrition.svg" alt="employee-attrition" /></a>
+    <a href="https://github.com/Aketirani/airflow-weather"><img width="350" src="assets/profile/airflow-weather.svg" alt="airflow-weather" /></a>
+    <a href="https://github.com/Aketirani/dashboard-stock"><img width="350" src="assets/profile/dashboard-stock.svg" alt="dashboard-stock" /></a>
+</div>
 
 ## 📊 GitHub Stats
-
 <p align="center">
-    <a href="https://github.com/Aketirani?tab=repositories">Repositories</a> ·
-    <a href="https://github.com/Aketirani#js-contribution-activity">Contribution activity</a>
+    <a href="https://github.com/Aketirani?tab=repositories"><img width="350" src="assets/profile/github-stats.svg" alt="Public GitHub statistics and languages" /></a>
 </p>
