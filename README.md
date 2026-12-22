@@ -30,7 +30,7 @@
     <a href="https://github.com/Aketirani/active-noise-cancellation"><img width="350" src="assets/profile/active-noise-cancellation.svg" alt="active-noise-cancellation" /></a>
     <a href="https://github.com/Aketirani/audio-mnist"><img width="350" src="assets/profile/audio-mnist.svg" alt="audio-mnist" /></a>
     <a href="https://github.com/Aketirani/employee-attrition"><img width="350" src="assets/profile/employee-attrition.svg" alt="employee-attrition" /></a>
-    <a href="https://github.com/Aketirani/aketirani"><img width="350" src="https://raw.githubusercontent.com/Aketirani/aketirani/refs/heads/feature/code-cleanup/assets/profile/aketirani.svg" alt="aketirani" /></a>
+    <a href="https://github.com/Aketirani/aketirani"><img width="350" src="assets/profile/aketirani.svg" alt="aketirani" /></a>
     <a href="https://github.com/Aketirani/airflow-weather"><img width="350" src="assets/profile/airflow-weather.svg" alt="airflow-weather" /></a>
     <a href="https://github.com/Aketirani/dashboard-stock"><img width="350" src="assets/profile/dashboard-stock.svg" alt="dashboard-stock" /></a>
 </div>
