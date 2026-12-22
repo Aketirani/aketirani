@@ -185,8 +185,8 @@ def commit_card(counts, start, end, source):
         x, y = x0+week*step, y0+weekday*step
         body += (f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{palette[level]}">'
                  f'<title>{d.isoformat()}: {n} {"commit" if n == 1 else "commits"}</title></rect>')
-    for row, label in ((1,"Mon"),(3,"Wed"),(5,"Fri")):
-        body += txt(20, y0+row*step+8, label, 8, MUTED)
+    for row, day_label in ((1,"Mon"),(3,"Wed"),(5,"Fri")):
+        body += txt(20, y0+row*step+8, day_label, 8, MUTED)
     body += txt(20, 186, f"{start:%d %b %Y} – {end:%d %b %Y}", 10, MUTED)
     body += txt(570, 186, "Less", 10, MUTED)
     for i, color in enumerate(palette):
