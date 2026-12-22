@@ -1,7 +1,8 @@
 """Generate self-contained GitHub profile visuals from public repository data."""
-import argparse
 import json
 import os
+from datetime import date, datetime, timedelta, timezone
+from urllib.error import HTTPError, URLError
 from collections import Counter
 from html import escape
 from pathlib import Path
@@ -23,12 +24,15 @@ COLORS = {"Python": "#3572A5", "MATLAB": "#e16737", "Jupyter Notebook": "#DA5B0B
 PALETTE = ["#9b8cff", "#55b8a8", "#f0a760", "#76c2ff", "#d18ad9"]
 BG, BORDER, GOLD, WHITE, MUTED = "#1F222E", "#394052", "#F8D866", "#f3f5fa", "#b9c1d1"
 
-def get(path):
+def get(path, payload=None):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "Aketirani-profile",
                "X-GitHub-Api-Version": "2022-11-28"}
     if os.getenv("GITHUB_TOKEN"):
         headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
-    with urlopen(Request("https://api.github.com" + path, headers=headers), timeout=30) as response:
+    data = json.dumps(payload).encode() if payload is not None else None
+    if data:
+        headers["Content-Type"] = "application/json"
+    with urlopen(Request("https://api.github.com" + path, data=data, headers=headers), timeout=30) as response:
         return json.load(response)
 
 def repositories():
@@ -52,79 +56,167 @@ def svg(width, height, title, body):
             '<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">'
             + body + '</g></svg>\n')
 
-def repo_card(name, description, language, color, stars=None, forks=None):
+def percentage(value, total):
+    percent = 100 * value / total
+    return "<0.1%" if 0 < percent < 0.1 else f"{percent:.1f}%"
+
+
+def repo_card(name, description, stars, languages):
     icon = (f'<g transform="translate(20 20)" fill="none" stroke="{GOLD}" stroke-width="1.7" '
             'stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h13v16H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M1 14h15 M5 2v12 M6 18v3l3-2 3 2v-3"/></g>')
-    title = txt(48, 34, name, 16, GOLD, 650)
-    detail = txt(20, 64, description, 13, WHITE)
-    lang = f'<circle cx="25" cy="99" r="5" fill="{color}"/>' + txt(37, 103, language, 12, MUTED, 500)
-    metrics = ""
-    if stars is not None and forks is not None:
-        metrics = (txt(216, 103, f"★ {stars}", 12, MUTED, 500) + txt(286, 103, f"Forks {forks}", 12, MUTED, 500))
-    else:
-        metrics = txt(330, 103, "View project ›", 12, GOLD, 500, "end")
-    return svg(350, 124, name, icon + title + detail + lang + metrics)
-
-def stats_card(public_count, featured_count, languages, stars=None, forks=None, seed=False):
-    heading = txt(20, 32, "GitHub Stats", 19, GOLD, 650)
-    body = heading + txt(20, 57, "Public repository activity", 12, MUTED)
-    values = [("Public repos", public_count), ("Featured", featured_count)] if seed else [
-        ("Public repos", public_count), ("Stars", stars), ("Forks", forks)]
-    for i, (label, value) in enumerate(values):
-        x = 20 + i * (310 / len(values))
-        body += txt(x, 91, value, 23, WHITE, 700) + txt(x, 108, label, 11, MUTED)
-    body += f'<path d="M20 124H330" stroke="{BORDER}"/>'
-    body += txt(20, 147, "Featured languages" if seed else "Top languages", 15, GOLD, 650)
-    body += txt(20, 164, "By featured project count" if seed else "By code bytes · public, non-fork repos", 10, MUTED)
+    body = icon + txt(48, 34, name, 15, GOLD, 650)
+    body += txt(330, 34, f"★ {stars}", 14, GOLD, 650, "end")
+    body += txt(20, 62, description, 13, WHITE)
     total = sum(languages.values())
     top = sorted(languages.items(), key=lambda p: (-p[1], p[0]))[:5]
-    remaining = total - sum(value for _, value in top)
-    if remaining:
-        top.append(("Other", remaining))
+    remainder = total - sum(value for _, value in top)
+    if remainder:
+        top.append(("Other", remainder))
     pos = 20
-    for i, (name, value) in enumerate(top):
-        w = 310 * value / total if total else 0
-        color = COLORS.get(name, PALETTE[i % len(PALETTE)])
-        body += f'<rect x="{pos:.3f}" y="178" width="{w:.3f}" height="9" fill="{color}"/>'
-        pos += w
-        x, y = 20 + (i % 2) * 157, 211 + (i // 2) * 21
-        display = name if len(name) <= 16 else name[:15] + "…"
+    for i, (language, value) in enumerate(top):
+        width = 310 * value / total
+        color = COLORS.get(language, PALETTE[i % len(PALETTE)])
+        body += f'<rect x="{pos:.3f}" y="84" width="{width:.3f}" height="8" fill="{color}"/>'
+        pos += width
+        x, y = 20 + (i % 2) * 157, 113 + (i // 2) * 18
+        display = language if len(language) <= 16 else language[:15] + "…"
         body += f'<circle cx="{x+4}" cy="{y-4}" r="4" fill="{color}"/>'
-        body += txt(x+13, y, f"{display} {value/total:.1%}", 10, WHITE)
+        body += txt(x+13, y, f"{display} {percentage(value,total)}", 10.5, MUTED)
     if not top:
-        body += txt(20, 208, "No language data available", 12, MUTED)
-    return svg(350, 232 + max(0, ((len(top)-1)//2)*21), "Public GitHub statistics", body)
+        body += txt(20, 113, "No language data available", 12, MUTED)
+    return svg(350, 164, f"{name}, {stars} stars, language breakdown by code bytes", body)
 
-def main(seed=False):
-    OUT.mkdir(parents=True, exist_ok=True)
-    if seed:
-        # Initial snapshot: six public repos, five featured projects.
-        # Deliberately omit stars/forks and byte counts until GitHub provides them.
-        public = {name: {"language": language} for name, (_, language, _) in PROJECTS.items()}
-        public[OWNER.lower()] = {"language": None}
-        languages = Counter(language for _, language, _ in PROJECTS.values())
-    else:
-        public = {r["name"]: r for r in repositories()}
-        languages = Counter()
-        for name, r in public.items():
-            if name.lower() != OWNER.lower() and not r["fork"]:
-                languages.update(get(f"/repos/{OWNER}/{name}/languages"))
 
+COMMIT_QUERY = """
+query($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $from, to: $to) {
+      commitContributionsByRepository(maxRepositories: 100) {
+        repository { isPrivate }
+        contributions(first: 100) {
+          nodes { occurredAt commitCount isRestricted }
+          pageInfo { hasNextPage }
+        }
+      }
+    }
+  }
+}
+"""
+
+
+def commit_history_graphql(start, end):
+    """Count GitHub-recognized commits, excluding restricted/private contributions."""
+    counts = Counter()
+    cursor = start
+    while cursor <= end:
+        stop = min(end, cursor + timedelta(days=89))
+        result = get("/graphql", {"query": COMMIT_QUERY, "variables": {
+            "login": OWNER, "from": f"{cursor.isoformat()}T00:00:00Z",
+            "to": f"{stop.isoformat()}T23:59:59Z"}})
+        if result.get("errors") or not result.get("data"):
+            raise RuntimeError("GraphQL contribution data unavailable")
+        rows = result["data"]["user"]["contributionsCollection"]["commitContributionsByRepository"]
+        if len(rows) >= 100:
+            raise RuntimeError("GraphQL repository limit reached")
+        for entry in rows:
+            if entry["repository"]["isPrivate"]:
+                continue
+            if entry["contributions"]["pageInfo"]["hasNextPage"]:
+                raise RuntimeError("GraphQL contribution pagination required")
+            for day in entry["contributions"]["nodes"]:
+                d = date.fromisoformat(day["occurredAt"][:10])
+                if not day["isRestricted"] and start <= d <= end:
+                    counts[d] += day["commitCount"]
+        cursor = stop + timedelta(days=1)
+    return counts
+
+
+def commit_history_rest(public, start, end):
+    """Fallback: user-authored commits on owned public repositories' default branches."""
+    from urllib.parse import urlencode, quote
+    counts, seen = Counter(), set()
+    for name in sorted(public):
+        page = 1
+        while True:
+            query = urlencode({"author": OWNER, "since": f"{start.isoformat()}T00:00:00Z",
+                               "until": f"{end.isoformat()}T23:59:59Z", "per_page": 100,
+                               "page": page})
+            try:
+                rows = get(f"/repos/{OWNER}/{quote(name, safe='')}/commits?{query}")
+            except HTTPError as exc:
+                if exc.code == 409:  # Empty repository
+                    break
+                raise
+            for row in rows:
+                if row["sha"] in seen:
+                    continue
+                seen.add(row["sha"])
+                d = date.fromisoformat(row["commit"]["author"]["date"][:10])
+                if start <= d <= end:
+                    counts[d] += 1
+            if len(rows) < 100:
+                break
+            page += 1
+    return counts
+
+
+def commit_card(counts, start, end, source):
+    width, height = 700, 205
+    body = txt(20, 31, "Commit activity", 19, GOLD, 650)
+    body += txt(680, 31, f"{sum(counts.values()):,} commits", 16, WHITE, 650, "end")
+    body += txt(20, 51, f"Last 365 days · {source}", 11, MUTED)
+    first = start - timedelta(days=(start.weekday()+1) % 7)
+    days = (end - first).days + 1
+    cell, step, x0, y0 = 9, 12, 42, 79
+    palette = ["#343b4b", "#165638", "#23864c", "#39b867", "#73df89"]
+    last_month = None
+    for offset in range(days):
+        d = first + timedelta(days=offset)
+        week, weekday = divmod(offset, 7)
+        if weekday == 0 and d.month != last_month:
+            body += txt(x0+week*step, 71, d.strftime("%b"), 9, MUTED)
+            last_month = d.month
+        if d < start:
+            continue
+        n = counts[d]
+        level = 0 if n == 0 else 1 if n <= 2 else 2 if n <= 5 else 3 if n <= 9 else 4
+        x, y = x0+week*step, y0+weekday*step
+        body += (f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{palette[level]}">'
+                 f'<title>{d.isoformat()}: {n} commits</title></rect>')
+    for row, label in ((1,"Mon"),(3,"Wed"),(5,"Fri")):
+        body += txt(20, y0+row*step+8, label, 8, MUTED)
+    body += txt(20, 186, f"{start:%d %b %Y} – {end:%d %b %Y}", 10, MUTED)
+    body += txt(570, 186, "Less", 10, MUTED)
+    for i, color in enumerate(palette):
+        body += f'<rect x="{598+i*12}" y="177" width="9" height="9" rx="2" fill="{color}"/>'
+    body += txt(680, 186, "More", 10, MUTED, 400, "end")
+    return svg(width, height, f"{sum(counts.values())} commits in the past year", body)
+
+
+def main():
+    public = {r["name"]: r for r in repositories()}
     missing = set(PROJECTS) - public.keys()
     if missing:
         raise RuntimeError("Featured repositories missing or no longer public: " + ", ".join(sorted(missing)))
-    for name, (description, default_language, default_color) in PROJECTS.items():
+    cards = {}
+    for name, (description, _, _) in PROJECTS.items():
         repo = public[name]
-        language = repo.get("language") or default_language
-        color = COLORS.get(language, default_color)
-        card = repo_card(name, description, language, color, repo.get("stargazers_count"), repo.get("forks_count"))
-        (OUT / f"{name}.svg").write_text(card, encoding="utf-8")
-    stats = stats_card(len(public), len(PROJECTS), languages,
-                       sum(r.get("stargazers_count", 0) for r in public.values()),
-                       sum(r.get("forks_count", 0) for r in public.values()), seed)
-    (OUT / "github-stats.svg").write_text(stats, encoding="utf-8")
+        cards[f"{name}.svg"] = repo_card(name, description, repo["stargazers_count"],
+                                        get(f"/repos/{OWNER}/{name}/languages"))
+    end = datetime.now(timezone.utc).date()
+    start = end - timedelta(days=364)
+    try:
+        counts = commit_history_graphql(start, end)
+        source = "public GitHub commit contributions"
+    except (HTTPError, URLError, RuntimeError, KeyError, TypeError, ValueError) as exc:
+        print(f"Contribution API unavailable ({type(exc).__name__}); using public repository commits")
+        counts = commit_history_rest(public, start, end)
+        source = "owned public repositories · default branches"
+    cards["github-stats.svg"] = commit_card(counts, start, end, source)
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, content in cards.items():
+        (OUT / name).write_text(content, encoding="utf-8")
+
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seed", action="store_true", help="Render initial, explicitly labeled snapshot")
-    main(parser.parse_args().seed)
+    main()

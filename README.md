@@ -58,5 +58,5 @@
 
 ## 📊 GitHub Stats
 <p align="center">
-    <a href="https://github.com/Aketirani?tab=repositories"><img width="350" src="assets/profile/github-stats.svg" alt="Public GitHub statistics and languages" /></a>
+    <a href="https://github.com/Aketirani#js-contribution-activity"><img width="700" src="assets/profile/github-stats.svg" alt="Public commit activity over the past year" /></a>
 </p>
