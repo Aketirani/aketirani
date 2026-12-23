@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 
 OWNER = "Aketirani"
 REPO_ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_DIR = REPO_ROOT / "assets" / "profile"
+OUTPUT_DIR = REPO_ROOT / "images"
 FEATURED_REPOSITORIES = {
     "active-noise-cancellation": "Adaptive noise cancellation",
     "audio-mnist": "Gender recognition by voice analysis",
@@ -227,7 +227,7 @@ def main():
     height = 130 + max(0, ((max_items - 1) // 2) * 18)
     for name, description in FEATURED_REPOSITORIES.items():
         repo = public[name]
-        cards[f"{name}.svg"] = repo_card(name, description, repo["stargazers_count"],
+        cards[f"repos/{name}.svg"] = repo_card(name, description, repo["stargazers_count"],
                                         language_sets[name], height)
     end = datetime.now(timezone.utc).date()
     start = end - timedelta(days=364)
@@ -238,10 +238,11 @@ def main():
         print(f"Contribution API unavailable ({type(exc).__name__}); using public repository commits")
         counts = commit_history_rest(public, start, end)
         source = "owned public repositories · default branches"
-    cards["github-stats.svg"] = commit_card(counts, start, end, source)
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    cards["github_stats.svg"] = commit_card(counts, start, end, source)
     for name, content in cards.items():
-        (OUTPUT_DIR / name).write_text(content, encoding="utf-8")
+        path = OUTPUT_DIR / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
 
 
 if __name__ == "__main__":

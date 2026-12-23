@@ -6,8 +6,8 @@ on:
       - main
       - 'feature/**'
     paths:
-      - scripts/generate_profile.py
-      - .github/workflows/profile-visuals.yml
+      - src/generate_profile.py
+      - .github/workflows/profile_visuals.yml
   schedule:
     - cron: '17 4 * * *'
   workflow_dispatch:
@@ -28,10 +28,10 @@ jobs:
       - name: Generate SVGs from public GitHub data
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/generate_profile.py
+        run: python3 src/generate_profile.py
       - name: Commit refreshed images if changed
         run: |
-          git add assets/profile
+          git add images/repos images/github_stats.svg
           if git diff --cached --quiet; then
             exit 0
           fi
